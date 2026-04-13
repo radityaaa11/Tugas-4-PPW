@@ -1,0 +1,250 @@
+/* ================= GENERAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: 
+        linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+        url('img/interioir.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+.active {
+    color: #ffd700;
+}
+
+/* ================= HEADER ================= */
+header {
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+}
+
+/* ================= CARD ================= */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #222;
+    margin: 15px 0 5px;
+}
+
+.card p {
+    color: #555;
+}
+
+/* ================= BUTTON RGB BORDER ================= */
+.detail-btn::before {
+    background: linear-gradient(135deg, #bfb0b0, #050404);
+}
+
+.wa-btn::before {
+    background: linear-gradient(135deg, #00ff5e, #c9d4d3);
+}
+
+.back-btn::before {
+    background: linear-gradient(135deg, #6a6060, #88cbee);
+}
+
+.gmail-btn::before {
+    background: linear-gradient(135deg, #EA4335, #c1b4b4, #878a88, #000000);
+}
+
+.gmail-btn {
+    letter-spacing: 1px;
+}
+
+.rgb-btn {
+    position: relative;
+    display: block;
+    width: 80%;
+    margin: 15px auto;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+
+/* isi tombol */
+.rgb-btn::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 30px;
+    z-index: -1;
+}
+
+
+/* border RGB */
+.rgb-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    padding: 2px;
+    background: linear-gradient(270deg, red, orange, yellow, green, cyan, blue, violet);
+    background-size: 800% 800%;
+    animation: rgbBorder 4s linear infinite;
+
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    z-index: -1;
+}
+
+/* animasi */
+@keyframes rgbBorder {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* hover */
+.rgb-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* klik */
+.rgb-btn:active {
+    transform: scale(0.95);
+}
+
+/* ================= DETAIL PAGE ================= */
+.detail-page {
+    display: block;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.detail-item {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.detail-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+/* ================= CONTACT ================= */
+.contact-card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    color: #333;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    color: white;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item img {
+        height: 180px;
+    }
+}
